@@ -1,0 +1,88 @@
+{% extends 'appointment/base.html' %}
+{% block content %}
+<style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background-color: #f8f9fa;
+      overflow-x: hidden; /* Only hide horizontal overflow */
+    }
+  
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 15px; /* Add padding for better spacing */
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background-color: #fff;
+      padding: 20px 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      box-sizing: border-box;
+      margin-top: -50px;
+    }
+  
+    .login-card h2 {
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2rem;
+    }
+  
+    .alert {
+      background-color: #f8d7da;
+      color: #842029;
+      border-radius: 8px;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      border: 1px solid #f5c2c7;
+      font-size: 1rem;
+      text-align: center;
+    }
+  
+    .login-card p {
+      margin-top: 20px;
+    }
+  </style>
+  
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2>User Login</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="id_username" class="form-label">Username:</label>
+        {{ form.username }}
+      </div>
+      <div class="mb-4">
+        <label for="id_password" class="form-label">Password:</label>
+        {{ form.password }}
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+
+    <p>Don’t have an account? <a href="{% url 'register_user' %}">Register</a></p>
+  </div>
+</div>
+{% endblock %}

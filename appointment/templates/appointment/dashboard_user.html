@@ -1,0 +1,8 @@
+{% extends 'appointment/base.html' %}
+{% block content %}
+<div class="container text-center mt-5">
+    <h2 class="mb-5">Welcome to User Dashboard</h2>
+    <p><a href="{% url 'book_appointment' %}" class="btn" style="background-color: #004d40; color: white; font-weight: bold;">  Book An Appointment  </a></p>
+    <p><a href="{% url 'view_my_appointments' %}" class="btn" style="background-color: #004d40; color: white; font-weight: bold;">View My Appointments</a></p>
+</div>
+{% endblock %}

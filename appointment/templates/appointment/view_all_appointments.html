@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">
+        <i class="fas fa-clipboard-list me-2"></i>All Appointments
+    </h2>
+
+    {% if appointments %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>S.No</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th style="width: 30%;">Description</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appointments %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ appt.name }}</td>
+                            <td>{{ appt.age }}</td>
+                            <td>{{ appt.date|date:"F d, Y" }}</td>
+                            <td>{{ appt.time|time:"g:i a" }}</td>
+                            <td class="text-start" style="white-space: normal; word-break: break-word; max-width: 300px;">
+                                {{ appt.description }}
+                            </td>
+                            <td>
+                                {% if appt.status == "cancelled" %}
+                                    <span class="text-danger fw-bold">Cancelled</span>
+                                {% else %}
+                                <form method="POST" action="{% url 'cancel_appointment' appt.id %}" class="d-inline"
+                                  onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                                  {% csrf_token %}
+                                  <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                                </form>                          
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="text-center mt-5 text-muted">
+            <i class="fas fa-calendar-times fa-2x mb-2 text-danger"></i>
+            <p class="fs-5">No appointment scheduled.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
